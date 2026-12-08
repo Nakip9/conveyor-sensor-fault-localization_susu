@@ -1,0 +1,98 @@
+{
+ "algorithm_alarm_minus_t_loc": {
+  "B0": {
+   "stuck-OFF": {
+    "alarm_at_t_loc": 147,
+    "alarm_before_t_loc": 0,
+    "max": 502,
+    "median_t_alarm_minus_t_loc": 1.0,
+    "min": 0,
+    "n": 1500
+   },
+   "stuck-ON": {
+    "alarm_at_t_loc": 0,
+    "alarm_before_t_loc": 0,
+    "max": 51,
+    "median_t_alarm_minus_t_loc": 51.0,
+    "min": 1,
+    "n": 1500
+   }
+  },
+  "B1": {
+   "stuck-OFF": {
+    "alarm_at_t_loc": 0,
+    "alarm_before_t_loc": 0,
+    "max": 700,
+    "median_t_alarm_minus_t_loc": 200.0,
+    "min": 101,
+    "n": 1500
+   },
+   "stuck-ON": {
+    "alarm_at_t_loc": 998,
+    "alarm_before_t_loc": 0,
+    "max": 350,
+    "median_t_alarm_minus_t_loc": 0.0,
+    "min": 0,
+    "n": 1500
+   }
+  },
+  "B2": {
+   "stuck-OFF": {
+    "alarm_at_t_loc": 147,
+    "alarm_before_t_loc": 0,
+    "max": 502,
+    "median_t_alarm_minus_t_loc": 1.0,
+    "min": 0,
+    "n": 1500
+   },
+   "stuck-ON": {
+    "alarm_at_t_loc": 403,
+    "alarm_before_t_loc": 0,
+    "max": 51,
+    "median_t_alarm_minus_t_loc": 51.0,
+    "min": 0,
+    "n": 1500
+   }
+  },
+  "B3": {
+   "stuck-OFF": {
+    "alarm_at_t_loc": 0,
+    "alarm_before_t_loc": 0,
+    "max": 700,
+    "median_t_alarm_minus_t_loc": 200.0,
+    "min": 101,
+    "n": 1500
+   },
+   "stuck-ON": {
+    "alarm_at_t_loc": 102,
+    "alarm_before_t_loc": 0,
+    "max": 350,
+    "median_t_alarm_minus_t_loc": 51.0,
+    "min": 0,
+    "n": 1500
+   }
+  }
+ },
+ "horizon_scans": 1503,
+ "hypotheses": 3001,
+ "not_localised_within_horizon": 0,
+ "physical_delay_t_vis_minus_t_f": {
+  "stuck-OFF": {
+   "max": 451,
+   "median": 201.0,
+   "min": 0
+  },
+  "stuck-ON": {
+   "max": 50,
+   "median": 0.0,
+   "min": 0
+  }
+ },
+ "scenarios": 3000,
+ "t_det_differs_from_t_vis": 0,
+ "t_loc_minus_t_det": {
+  "equal_zero": 2998,
+  "max": 0,
+  "min": -200
+ }
+}
