@@ -1,0 +1,32 @@
+{
+ "FA_max_per_1000_products": 1.0,
+ "decision": {
+  "branch": 1,
+  "config": 11,
+  "mcnemar_stuck_ON": {
+   "B1": {
+    "b0_correct_other_wrong": 2014,
+    "b0_significantly_better": true,
+    "b0_significantly_worse": false,
+    "other_correct_b0_wrong": 0,
+    "p": 0.0
+   },
+   "B2": {
+    "b0_correct_other_wrong": 825,
+    "b0_significantly_better": true,
+    "b0_significantly_worse": false,
+    "other_correct_b0_wrong": 0,
+    "p": 8.938889586303419e-249
+   }
+  },
+  "name": "realistic",
+  "reason": "B0 dominates in this setting",
+  "tau_0_from_tuning": 12,
+  "tau_2_from_tuning": 12,
+  "test_B0_false_alarms_per_1000": 0.0,
+  "test_B0_false_alarms_wilson_hi_per_1000": 0.38399837673212994,
+  "test_B0_stuck_ON_isolation": 1.0
+ },
+ "quick_run": false,
+ "setting": "realistic (configuration 11)"
+}

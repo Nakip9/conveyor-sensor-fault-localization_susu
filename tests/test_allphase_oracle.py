@@ -44,3 +44,13 @@ def test_oracle_detection_time_equals_first_visibility():
     assert s["scenarios"] == 3000 and s["t_det_differs_from_t_vis"] == 0
     assert s["not_localised_within_horizon"] == 0
     assert s["t_loc_minus_t_det"]["max"] == 0
+
+
+def test_noise_decision_file_is_consistent_with_the_rule():
+    d = json.loads((ROOT / "results" / "noise_decision.json").read_text(encoding="utf-8"))
+    assert d["quick_run"] is False and d["FA_max_per_1000_products"] == 1.0
+    dec = d["decision"]
+    if dec["branch"] == 1:
+        assert dec["test_B0_false_alarms_wilson_hi_per_1000"] <= 1.0
+        assert dec["test_B0_stuck_ON_isolation"] >= 0.99
+        assert not any(t["b0_significantly_worse"] for t in dec["mcnemar_stuck_ON"].values())

@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.tmp
+.noise_cache/
+results/.noise_cache/

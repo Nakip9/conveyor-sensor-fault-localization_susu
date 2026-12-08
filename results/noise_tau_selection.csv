@@ -1,0 +1,14 @@
+tau_0_from_tuning,tau_2_from_tuning,test_B0_false_alarms_per_1000,test_B0_false_alarms_wilson_hi_per_1000,test_B0_stuck_ON_isolation,branch,reason,config,name
+0,0,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,0,zero
+3,3,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,1,jitter 0.5 (= weak)
+5,5,0.5,1.1700259535441044,0.9986666666666667,3,tuning not confirmed on the test runs (false-alarm or 99 % isolation condition fails),2,jitter 1
+12,12,0.1,0.5662689036505799,1.0,1,B0 dominates in this setting,3,jitter 2
+,20,,,,2,no tau gives B0 FA-OK with stuck-ON isolation >= 99 % on the tuning runs,4,jitter 4
+8,8,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,5,speed 1 %
+,20,,,,2,no tau gives B0 FA-OK with stuck-ON isolation >= 99 % on the tuning runs,6,speed 3 %
+1,1,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,7,delay 1
+3,2,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,8,delay 3
+0,0,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,9,gap 10
+0,0,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,10,gap 50
+12,12,0.0,0.38399837673212994,1.0,1,B0 dominates in this setting,11,realistic
+,20,,,,2,no tau gives B0 FA-OK with stuck-ON isolation >= 99 % on the tuning runs,12,strong
