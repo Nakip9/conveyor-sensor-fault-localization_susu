@@ -1,0 +1,360 @@
+{
+ "grid": "t_f = 2..501",
+ "scans_per_run": 3000,
+ "scenarios": 3000,
+ "second_period_t_f_503_to_1002": {
+  "note": "post hoc: same phases as the primary grid, shifted by one period",
+  "scenarios": 3000,
+  "summary": {
+   "B0": {
+    "stuck-OFF": {
+     "correct": 1500,
+     "delay_from_injection": {
+      "max": 452,
+      "median": 202.0,
+      "min": 0,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 1,
+      "median": 1.0,
+      "min": 0,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    },
+    "stuck-ON": {
+     "correct": 1500,
+     "delay_from_injection": {
+      "max": 51,
+      "median": 51.0,
+      "min": 1,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 51,
+      "median": 51.0,
+      "min": 1,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    }
+   },
+   "B1": {
+    "stuck-OFF": {
+     "correct": 1500,
+     "delay_from_injection": {
+      "max": 700,
+      "median": 417.0,
+      "min": 101,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 700,
+      "median": 200.0,
+      "min": 101,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    },
+    "stuck-ON": {
+     "correct": 502,
+     "delay_from_injection": {
+      "max": 350,
+      "median": 0.0,
+      "min": 0,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 350,
+      "median": 0.0,
+      "min": 0,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    }
+   },
+   "B2": {
+    "stuck-OFF": {
+     "correct": 1500,
+     "delay_from_injection": {
+      "max": 452,
+      "median": 202.0,
+      "min": 0,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 1,
+      "median": 1.0,
+      "min": 0,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    },
+    "stuck-ON": {
+     "correct": 1051,
+     "delay_from_injection": {
+      "max": 51,
+      "median": 51.0,
+      "min": 0,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 51,
+      "median": 51.0,
+      "min": 0,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    }
+   },
+   "B3": {
+    "stuck-OFF": {
+     "correct": 1500,
+     "delay_from_injection": {
+      "max": 700,
+      "median": 417.0,
+      "min": 101,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 700,
+      "median": 200.0,
+      "min": 101,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    },
+    "stuck-ON": {
+     "correct": 153,
+     "delay_from_injection": {
+      "max": 350,
+      "median": 51.0,
+      "min": 0,
+      "n": 1500
+     },
+     "delay_from_visibility": {
+      "max": 350,
+      "median": 51.0,
+      "min": 0,
+      "n": 1500
+     },
+     "detected": 1500,
+     "scenarios": 1500
+    }
+   }
+  }
+ },
+ "summary": {
+  "B0": {
+   "stuck-OFF": {
+    "correct": 1500,
+    "delay_from_injection": {
+     "max": 550,
+     "median": 218.0,
+     "min": 0,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 502,
+     "median": 1.0,
+     "min": 0,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   },
+   "stuck-ON": {
+    "correct": 1500,
+    "delay_from_injection": {
+     "max": 51,
+     "median": 51.0,
+     "min": 1,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 51,
+     "median": 51.0,
+     "min": 1,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   }
+  },
+  "B1": {
+   "stuck-OFF": {
+    "correct": 1500,
+    "delay_from_injection": {
+     "max": 700,
+     "median": 417.0,
+     "min": 101,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 700,
+     "median": 200.0,
+     "min": 101,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   },
+   "stuck-ON": {
+    "correct": 502,
+    "delay_from_injection": {
+     "max": 350,
+     "median": 0.0,
+     "min": 0,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 350,
+     "median": 0.0,
+     "min": 0,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   }
+  },
+  "B2": {
+   "stuck-OFF": {
+    "correct": 1500,
+    "delay_from_injection": {
+     "max": 550,
+     "median": 218.0,
+     "min": 0,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 502,
+     "median": 1.0,
+     "min": 0,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   },
+   "stuck-ON": {
+    "correct": 1099,
+    "delay_from_injection": {
+     "max": 51,
+     "median": 51.0,
+     "min": 0,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 51,
+     "median": 51.0,
+     "min": 0,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   }
+  },
+  "B3": {
+   "stuck-OFF": {
+    "correct": 1500,
+    "delay_from_injection": {
+     "max": 700,
+     "median": 433.0,
+     "min": 101,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 700,
+     "median": 200.0,
+     "min": 101,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   },
+   "stuck-ON": {
+    "correct": 201,
+    "delay_from_injection": {
+     "max": 350,
+     "median": 51.0,
+     "min": 0,
+     "n": 1500
+    },
+    "delay_from_visibility": {
+     "max": 350,
+     "median": 51.0,
+     "min": 0,
+     "n": 1500
+    },
+    "detected": 1500,
+    "scenarios": 1500
+   }
+  }
+ },
+ "two_period_check": {
+  "B0": {
+   "stuck-OFF": {
+    "delay_differs": 49,
+    "detection_differs": 0,
+    "outcome_differs": 0,
+    "pairs": 1500
+   },
+   "stuck-ON": {
+    "delay_differs": 0,
+    "detection_differs": 0,
+    "outcome_differs": 0,
+    "pairs": 1500
+   }
+  },
+  "B1": {
+   "stuck-OFF": {
+    "delay_differs": 0,
+    "detection_differs": 0,
+    "outcome_differs": 0,
+    "pairs": 1500
+   },
+   "stuck-ON": {
+    "delay_differs": 0,
+    "detection_differs": 0,
+    "outcome_differs": 0,
+    "pairs": 1500
+   }
+  },
+  "B2": {
+   "stuck-OFF": {
+    "delay_differs": 49,
+    "detection_differs": 0,
+    "outcome_differs": 0,
+    "pairs": 1500
+   },
+   "stuck-ON": {
+    "delay_differs": 48,
+    "detection_differs": 0,
+    "outcome_differs": 48,
+    "pairs": 1500
+   }
+  },
+  "B3": {
+   "stuck-OFF": {
+    "delay_differs": 49,
+    "detection_differs": 0,
+    "outcome_differs": 0,
+    "pairs": 1500
+   },
+   "stuck-ON": {
+    "delay_differs": 0,
+    "detection_differs": 0,
+    "outcome_differs": 48,
+    "pairs": 1500
+   }
+  }
+ },
+ "two_period_differences_listed_in": "two_period_check.csv (absent if there are none)"
+}
