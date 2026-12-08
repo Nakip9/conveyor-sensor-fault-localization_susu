@@ -1,0 +1,72 @@
+Reproducing the paper's results (main grid, 120 scenarios)
+================================================================================================
+Table 2. Detection and localization
+  PASS  B1 detected                                                code 120            paper 120
+  PASS  B2 detected                                                code 120            paper 120
+  PASS  B3 detected                                                code 120            paper 120
+  PASS  B1 first alarm at injection (delay 0)                      code 38             paper 38
+  PASS  B2 first alarm at injection (delay 0)                      code 21             paper 21
+  PASS  B3 first alarm at injection (delay 0)                      code 6              paper 6
+  PASS  B1 rule E correct, total                                   code 82             paper 82
+  PASS  B1 rule E correct, stuck-ON                                code 22             paper 22
+  PASS  B1 rule E correct, stuck-OFF                               code 60             paper 60
+  PASS  B2 rule E correct, total                                   code 104            paper 104
+  PASS  B2 rule E correct, stuck-ON                                code 44             paper 44
+  PASS  B2 rule E correct, stuck-OFF                               code 60             paper 60
+  PASS  B3 rule E correct, total                                   code 70             paper 70
+  PASS  B3 rule E answers issued                                   code 74             paper 74
+  PASS  B3 rule E ambiguous                                        code 46             paper 46
+  PASS  B3 rule E correct, stuck-ON (of 14 issued)                 code 10             paper 10
+  PASS  B3 rule E issued, stuck-ON                                 code 14             paper 14
+  PASS  B1 rule O correct, total                                   code 38             paper 38
+  PASS  B1 rule O issued                                           code 120            paper 120
+  PASS  B2 rule O correct, total                                   code 57             paper 57
+  PASS  B2 rule O issued                                           code 63             paper 63
+  PASS  B3 rule O correct, total                                   code 32             paper 32
+  PASS  B3 rule O issued                                           code 32             paper 32
+
+Section 6.4. Combined rule and overlap of B1 and B2
+  PASS  both B1 and B2 correct                                     code 70             paper 70
+  PASS  only B1 correct                                            code 12             paper 12
+  PASS  only B2 correct                                            code 34             paper 34
+  PASS  neither correct                                            code 4              paper 4
+  PASS  B1 and B2 first alarms on different scans                  code 114            paper 114
+  PASS  B1 and B2 name different sensors                           code 46             paper 46
+  PASS     ... of which stuck-ON                                   code 46             paper 46
+  PASS  B3 first alarm later than B2                               code 80             paper 80
+  PASS  B3 first alarm later than B1                               code 34             paper 34
+  PASS  B3 wrong committed answers                                 code 4              paper 4
+
+Table 3. Detection delay (scans), main grid
+  PASS  B1 ON: delay>0 n, median, range, delay0                    code (22, 200.0, (51, 350), 38) paper (22, 200.0, (51, 350), 38)
+  PASS  B1 OFF: delay>0 n, median, range, delay0                   code (60, 401.0, (101, 676), 0) paper (60, 401.0, (101, 676), 0)
+  PASS  B2 ON: delay>0 n, median, range, delay0                    code (42, 51.0, (1, 51), 18) paper (42, 51.0, (1, 51), 18)
+  PASS  B2 OFF: delay>0 n, median, range, delay0                   code (57, 251, (1, 527), 3) paper (57, 251.0, (1, 527), 3)
+  PASS  B3 ON: delay>0 n, median, range, delay0                    code (54, 51.0, (25, 350), 6) paper (54, 51.0, (25, 350), 6)
+  PASS  B3 OFF: delay>0 n, median, range, delay0                   code (60, 425.5, (101, 676), 0) paper (60, 425.5, (101, 676), 0)
+
+Section 6.3. Delay measured from first visibility, main grid
+  PASS  B1 ON: visibility median, range                            code (0.0, (0, 350)) paper (0.0, (0, 350))
+  PASS  B2 ON: visibility median, range                            code (50.0, (0, 51)) paper (50.0, (0, 51))
+  PASS  B1 OFF: visibility median, range                           code (200.0, (101, 676)) paper (200.0, (101, 676))
+  PASS  B2 OFF: visibility median, range                           code (1.0, (0, 502)) paper (1.0, (0, 502))
+
+Section 6.5 and Table 5. Sensitivity to the injection grid (post hoc)
+  PASS  shifted grid n=120: B1 rule E correct                      code 80             paper 80
+  PASS  shifted grid: B2 rule E correct                            code 104            paper 104
+  PASS  shifted grid: B3 rule E correct / issued                   code (68, 72)       paper (68, 72)
+  PASS  every moment n=2994: B1 rule E correct                     code 1998           paper 1998
+  PASS  every moment: B2 rule E correct                            code 2594           paper 2594
+  PASS  every moment: B3 rule E correct / issued                   code (1698, 1798)   paper (1698, 1798)
+  PASS  every moment, stuck-ON: B1 correct of 1497                 code 501            paper 501
+  PASS  every moment, stuck-ON: B2 correct of 1497                 code 1097           paper 1097
+  PASS  every moment, stuck-ON: B3 correct of 1497                 code 201            paper 201
+  PASS  every moment, stuck-OFF: B1 correct of 1497                code 1497           paper 1497
+  PASS  every moment, stuck-OFF: B2 correct of 1497                code 1497           paper 1497
+  PASS  every moment, stuck-OFF: B3 correct of 1497                code 1497           paper 1497
+
+Section 5.1 and 5.3. Artifacts and healthy runs
+  PASS  scenarios with an artifact at injection                    code 60             paper 60
+  PASS  healthy 3000 scans: B1 + B2 alarms                         code 0              paper 0
+================================================================================================
+Checks: 57   PASS: 57   FAIL: 0

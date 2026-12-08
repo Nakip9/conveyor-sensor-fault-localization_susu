@@ -1,0 +1,7 @@
+Healthy false-alarm check, 50,000 scans
+============================================================
+Products (50,000 / 501): 99.8
+B1 alarms: 0   first: none
+B2 alarms: 0   first: none
+B3 alarm raised: no
+============================================================

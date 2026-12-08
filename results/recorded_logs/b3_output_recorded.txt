@@ -1,0 +1,9 @@
+B3 combined diagnosis, 120 scenarios
+======================================================================
+Detected: 120 of 120   (first alarm at injection, delay 0: 6)
+Rule-E correct among detected: 70 of 120   (ambiguous, counted as wrong: 46)
+Rule-O correct among detected: 32 of 120   (ambiguous, counted as wrong: 88)
+----------------------------------------------------------------------
+Baseline F0 over 3000 scans: B3 alarm none
+======================================================================
+Written: b3_results.csv (121 rows: 1 baseline + 120 scenarios)

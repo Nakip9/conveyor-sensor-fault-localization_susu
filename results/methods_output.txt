@@ -1,0 +1,29 @@
+Step 1. Self-test: this code reproduces the verified first alarms
+============================================================================
+PASS  run01b   B1 first None   (expected None  ) B2 first None   (expected None  )
+PASS  run02    B1 first 300    (expected 300   ) B2 first 351    (expected 351   )
+PASS  run03    B1 first 751    (expected 751   ) B2 first 552    (expected 552   )
+PASS  run04a   B1 first 450    (expected 450   ) B2 first 301    (expected 301   )
+PASS  run04    B1 first 450    (expected 450   ) B2 first 150    (expected 150   )
+PASS  run05    B1 first 951    (expected 951   ) B2 first 275    (expected 275   )
+PASS  run06    B1 first 551    (expected 551   ) B2 first 350    (expected 350   )
+PASS  run07    B1 first 1052   (expected 1052  ) B2 first 475    (expected 475   )
+============================================================================
+Self-test failures: 0
+
+Step 2. Sweep: 120 scenarios through B1 and B2
+============================================================================
+Scenarios: 120   (3 sensors x 2 faults x 20 injection cycles)
+Artifact at injection matches the rule: 120 of 120
+
+B1  detected: 120 of 120   (first alarm at injection, delay 0: 38)
+    Rule-E correct among detected: 82 of 120
+    Rule-O correct among detected: 38 of 120
+
+B2  detected: 120 of 120   (first alarm at injection, delay 0: 21)
+    Rule-E correct among detected: 104 of 120
+    Rule-O correct among detected: 57 of 120
+
+Baseline F0 over 3000 scans: B1 alarms 0, B2 alarms 0
+============================================================================
+Written: sweep_results.csv (121 rows: 1 baseline + 120 scenarios)

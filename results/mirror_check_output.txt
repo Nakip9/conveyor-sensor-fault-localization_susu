@@ -1,0 +1,79 @@
+Mirror check against recorded CODESYS results
+============================================================
+run01b  baseline, cold restart, scan 5602
+   PASS  diCycle    expected 91     mirror 91
+   PASS  bP1Pass    expected True   mirror True
+   PASS  obs S1     expected True   mirror True
+   PASS  true S1    expected True   mirror True
+   PASS  iRise1     expected 50     mirror 50
+   PASS  iRise2     expected 250    mirror 250
+   PASS  iRise3     expected 450    mirror 450
+   PASS  iFall1     expected 100    mirror 100
+   PASS  iFall2     expected 300    mirror 300
+   PASS  iFall3     expected 500    mirror 500
+run02  S1 stuck-ON @300, scan 3647
+   PASS  obs S1     expected True   mirror True
+   PASS  iRise1     expected 300    mirror 300
+   PASS  iFall1     expected 100    mirror 100
+run03  S1 stuck-OFF @300, scan 3595
+   PASS  diCycle    expected 88     mirror 88
+   PASS  obs S1     expected False  mirror False
+   PASS  true S1    expected True   mirror True
+   PASS  iRise1     expected 50     mirror 50
+   PASS  iFall1     expected 100    mirror 100
+run04a S2 stuck-ON @300 (MASKED), scan 395
+   PASS  diCycle    expected 395    mirror 395
+   PASS  obs S2     expected True   mirror True
+   PASS  true S2    expected False  mirror False
+   PASS  iRise2     expected 250    mirror 250
+   PASS  iRise3     expected 0      mirror 0
+   PASS  iFall2     expected 0      mirror 0
+   PASS  iFall3     expected 0      mirror 0
+run04  S2 stuck-ON @150, scan 1805
+   PASS  obs S2     expected True   mirror True
+   PASS  true S2    expected False  mirror False
+   PASS  iRise2     expected 150    mirror 150
+   PASS  iRise3     expected 450    mirror 450
+   PASS  iFall2     expected 0      mirror 0
+run04  S2 stuck-ON @150, scan 40357
+   PASS  obs S2     expected True   mirror True
+   PASS  true S2    expected True   mirror True
+   PASS  iRise2     expected 150    mirror 150
+   PASS  iFall2     expected 0      mirror 0
+run05  S2 stuck-OFF @275, scan 284
+   PASS  diCycle    expected 284    mirror 284
+   PASS  obs S2     expected False  mirror False
+   PASS  true S2    expected True   mirror True
+   PASS  iRise2     expected 250    mirror 250
+   PASS  iFall2     expected 275    mirror 275
+run05  S2 stuck-OFF @275, scan 6273
+   PASS  obs S2     expected False  mirror False
+   PASS  true S2    expected True   mirror True
+   PASS  iRise2     expected 250    mirror 250
+   PASS  iRise3     expected 450    mirror 450
+   PASS  iFall2     expected 275    mirror 275
+run06  S3 stuck-ON @350, scan 567
+   PASS  diCycle    expected 66     mirror 66
+   PASS  obs S3     expected True   mirror True
+   PASS  true S3    expected False  mirror False
+   PASS  iRise3     expected 350    mirror 350
+   PASS  iFall3     expected 0      mirror 0
+run06  S3 stuck-ON @350, scan 5069
+   PASS  obs S3     expected True   mirror True
+   PASS  true S3    expected False  mirror False
+   PASS  iRise3     expected 350    mirror 350
+   PASS  iFall3     expected 0      mirror 0
+run07  S3 stuck-OFF @475, scan 5177
+   PASS  obs S3     expected False  mirror False
+   PASS  true S3    expected False  mirror False
+   PASS  iRise3     expected 450    mirror 450
+   PASS  iRise2     expected 250    mirror 250
+   PASS  iFall3     expected 475    mirror 475
+   PASS  iFall2     expected 300    mirror 300
+run07  S3 stuck-OFF @475, scan 8482
+   PASS  obs S3     expected False  mirror False
+   PASS  true S3    expected True   mirror True
+   PASS  iRise3     expected 450    mirror 450
+   PASS  iFall3     expected 475    mirror 475
+============================================================
+Checks: 63, failures: 0

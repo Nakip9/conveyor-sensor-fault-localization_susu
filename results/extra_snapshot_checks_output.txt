@@ -1,0 +1,10 @@
+Extra CODESYS snapshots: recorded fields only
+============================================================
+run03 scan 5104 (stuck-OFF S1 @300)
+   PASS  obs S1   recorded False  mirror False
+   PASS  true S1  recorded True   mirror True
+run04 scan 39499 (stuck-ON S2 @150)
+   PASS  obs S2   recorded True   mirror True
+   PASS  true S2  recorded False  mirror False
+============================================================
+Checks: 4, failures: 0

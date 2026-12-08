@@ -1,0 +1,34 @@
+B2 timer-based check (spec section 11, revision 7), tol = 0
+==========================================================================
+run01b  fault 0, sensor S1, injection 0
+   no alarms
+run02  fault 1, sensor S1, injection 300
+   FIRST scan 351   ON_LONG     Rule-E S1  Rule-O S1    delay 51
+   later scan 501   MISSING_R2  Rule-E S2  Rule-O none  delay 201
+   later scan 552   MISSING_R1  Rule-E S1  Rule-O none  delay 252
+run03  fault 2, sensor S1, injection 300
+   FIRST scan 552   MISSING_R1  Rule-E S1  Rule-O none  delay 252
+   later scan 1053  MISSING_R1  Rule-E S1  Rule-O none  delay 753
+   later scan 1554  MISSING_R1  Rule-E S1  Rule-O none  delay 1254
+run04a  fault 1, sensor S2, injection 300
+   FIRST scan 301   ON_LONG     Rule-E S2  Rule-O S2    delay 1
+   later scan 752   MISSING_R2  Rule-E S2  Rule-O none  delay 452
+   later scan 1253  MISSING_R2  Rule-E S2  Rule-O none  delay 953
+run04  fault 1, sensor S2, injection 150
+   FIRST scan 150   GAP12       Rule-E S1  Rule-O S2    delay 0
+   later scan 201   ON_LONG     Rule-E S2  Rule-O S2    delay 51
+   later scan 351   MISSING_R3  Rule-E S3  Rule-O none  delay 201
+run05  fault 2, sensor S2, injection 275
+   FIRST scan 275   ON_SHORT    Rule-E S2  Rule-O S2    delay 0
+   later scan 752   MISSING_R2  Rule-E S2  Rule-O none  delay 477
+   later scan 1253  MISSING_R2  Rule-E S2  Rule-O none  delay 978
+run06  fault 1, sensor S3, injection 350
+   FIRST scan 350   GAP23       Rule-E S2  Rule-O S3    delay 0
+   later scan 401   ON_LONG     Rule-E S3  Rule-O S3    delay 51
+   later scan 952   MISSING_R3  Rule-E S3  Rule-O none  delay 602
+run07  fault 2, sensor S3, injection 475
+   FIRST scan 475   ON_SHORT    Rule-E S3  Rule-O S3    delay 0
+   later scan 527   MISSING_R1  Rule-E S1  Rule-O none  delay 52
+   later scan 952   MISSING_R3  Rule-E S3  Rule-O none  delay 477
+==========================================================================
+Baseline run01b false alarms over 3000 scans: 0

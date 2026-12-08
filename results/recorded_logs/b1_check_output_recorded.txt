@@ -1,0 +1,21 @@
+
+C:\Users\User\Desktop\plc_project\conveyor_research\expirements>python b1_check.py
+B1 first-alarm check against the predictions in spec section 10
+======================================================================
+PASS  run01b   first alarm scan None   (predicted None  ) delay None
+PASS  run02    first alarm scan 300    (predicted 300   ) delay 0
+        expected ('F', 2)  observed ('R', 1)  Rule-E S2  Rule-O S1
+PASS  run03    first alarm scan 751    (predicted 751   ) delay 451
+        expected ('R', 1)  observed ('R', 2)  Rule-E S1  Rule-O S2
+PASS  run04a   first alarm scan 450    (predicted 450   ) delay 150
+        expected ('F', 2)  observed ('R', 3)  Rule-E S2  Rule-O S3
+PASS  run04    first alarm scan 450    (predicted 450   ) delay 300
+        expected ('F', 2)  observed ('R', 3)  Rule-E S2  Rule-O S3
+PASS  run05    first alarm scan 951    (predicted 951   ) delay 676
+        expected ('R', 2)  observed ('R', 3)  Rule-E S2  Rule-O S3
+PASS  run06    first alarm scan 551    (predicted 551   ) delay 201
+        expected ('F', 3)  observed ('R', 1)  Rule-E S3  Rule-O S1
+PASS  run07    first alarm scan 1052   (predicted 1052  ) delay 577
+        expected ('R', 3)  observed ('R', 1)  Rule-E S3  Rule-O S1
+======================================================================
+Runs checked: 8, failures: 0
