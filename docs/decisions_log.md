@@ -333,3 +333,6 @@ Status: AGREED (2026-12-08).
 
 D-HOLD-1: Not written and not done: no hold-out check of the Python results in CODESYS (S6) is made in this version. By D-SCOPE-1 (2) the paper is therefore a simulation study and must not claim PLC-level validation of B0, of the tolerances or of any noise result.
 Status: AGREED (2026-12-08).
+
+D-NOISE-8: Clarification of the branch rule of D-NOISE-7 (written before any noise run; the text of D-NOISE-7 does not make the three branches exhaustive and distinct). Branch 1 = B0 dominates (all conditions of D-NOISE-7 hold on the TEST runs). Branch 2 = no tau_0 exists on the TUNING runs in the realistic setting, OR B1 or B2 is significantly better than B0 on stuck-ON isolation on the test runs. Branch 3 = tau_0 exists and B0 is not significantly worse than B1 and B2, but B0 fails the false-alarm condition or the 99 % isolation condition on the TEST runs (tuning not confirmed). Test of "significantly worse" and "significantly better": exact two-sided McNemar test, p < 0.05, on the paired stuck-ON test runs, comparing B0 at tau_0 with B1 and with B2 at tau_2. Ties and test results with p >= 0.05 count as "not significantly different". A pre-fault alarm (alarm before t_f) makes the run "not correct" (D-NOISE-6 e, h).
+Status: AGREED (2026-12-08). Pre-specified.
