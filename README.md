@@ -1,3 +1,17 @@
+# English summary (updated 2026-12-08)
+
+Simulation study of locating a faulty discrete sensor on a three-sensor PLC conveyor (CODESYS plant model mirrored in Python).
+Baseline rules B1 (sequence), B2 (timers), B3 (combined) are from the original paper. New in this version: B0 (sensor-local watchdog, = B2 without two-sensor alarms), an all-phase sweep (3000 scenarios), an oracle benchmark, and a noise study with tolerances (jitter, speed, sensor delay, extra gap), tuned and tested on separate seeds.
+
+- Results and honest limits: `docs/REPORT.md`. Decisions and pre-specification: `docs/decisions_log.md` (sections 11 and 12). What only the author can do: `docs/AUTHOR_TODO.md`.
+- Reproduce (Python 3.12; `pip install -r requirements-dev.txt`):
+  - `python -m pytest` (22 tests, about 1 minute) or `python -m pytest -m "not slow"`
+  - `python src/export_results.py && python src/reproduce_paper.py` (baseline, 57/57)
+  - `python src/allphase.py` (1 min), `python src/oracle.py` (5 min), `python src/noise_run.py` (about 10 min; resumable with `--max-seconds=240`)
+- Not done: no CODESYS implementation of B0 or of the noise study; no physical test bench. No license has been chosen.
+
+---
+
 # Локализация неисправных дискретных датчиков на конвейере с управлением от ПЛК
 
 Данный репозиторий содержит исследовательские материалы, посвящённые разработке и оценке методов определения неисправного дискретного датчика в трёхдатчиковой конвейерной системе, управляемой программируемым логическим контроллером (ПЛК).
