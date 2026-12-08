@@ -36,12 +36,15 @@ VERIFIED = [
 ]
 
 
-def simulate(fault, sensor, inject):
-    """Same plant and injection as mirror.py. Returns [(scan, edges, real_state_of_sensor)]."""
+def simulate(fault, sensor, inject, scans=None):
+    """Same plant and injection as mirror.py. Returns [(scan, edges, real_state_of_sensor)].
+    scans: number of scans to run (default SCANS = 3000). Replaces the old global-override hack (D-REPRO-3)."""
+    if scans is None:
+        scans = SCANS
     plant = Plant()
     prev = {1: False, 2: False, 3: False}
     out = []
-    for g in range(1, SCANS + 1):
+    for g in range(1, scans + 1):
         healthy = plant.call()
         obs = dict(healthy)
         if fault > 0 and g >= inject:

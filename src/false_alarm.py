@@ -4,13 +4,12 @@ Healthy-run false-alarm check, decisions_log D-LOG-3: 50,000 scans (about 100 pr
 Uses methods.py (verified). Run with:  python false_alarm.py
 """
 
-import methods
 from methods import simulate, b1_alarms, b2_alarms
 
-methods.SCANS = 50000
-products = 50000 / 501
+SCANS_HEALTHY = 50000
+products = SCANS_HEALTHY / 501
 
-ev = simulate(0, 1, 0)
+ev = simulate(0, 1, 0, scans=SCANS_HEALTHY)
 a1 = b1_alarms(ev)
 a2 = b2_alarms(ev)
 b3 = bool(a1) and bool(a2)

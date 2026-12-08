@@ -1,6 +1,6 @@
 # decisions_log.md
 
-Last updated: 2026-11-29.
+Last updated: 2026-12-08.
 
 Purpose: every expert decision, with its date, status, and reason. A decision is fixed before the results it governs are seen. A later change needs a new dated entry. Do not edit an agreed entry to match results.
 
@@ -243,3 +243,15 @@ Status: RECORDED.
 
 U-4: Product count after injection was not recorded for runs 02 to 07. The "about 80 products" figure for run04 is an estimate.
 Status: RECORDED.
+---
+
+## 11. Reproducibility (S0, 2026-12-08)
+
+D-REPRO-1: The reproducibility work (parameter `scans`, tests, Makefile, results.json) is kept on its own commits so that the baseline (tag `v0.9-baseline`) can be compared with every later state.
+Status: AGREED (2026-12-08).
+
+D-REPRO-2: All existing numbers of the paper are recomputed from the code into `results/results.json` (`src/export_results.py`). The output is deterministic (two runs are byte-identical). Gate S0 = `pytest` passes, `src/reproduce_paper.py` gives 57 of 57, and `results.json` is unchanged by any later change that is meant to leave the ideal model alone (acceptance test of D-NOISE-1). Retrospective analyses (B0, all-phase sweep, oracle) are labelled POST HOC in the paper.
+Status: AGREED (2026-12-08).
+
+D-REPRO-3: `simulate(fault, sensor, inject, scans=None)` takes the run length as a parameter. The earlier practice of overwriting the module constant `methods.SCANS` from `false_alarm.py` is removed. Default behaviour (3000 scans) is unchanged; all stored outputs are reproduced (CSV files differ only in line endings; `results/b2_check_output.txt` carries a stale header, "revision 7", which is not changed).
+Status: AGREED (2026-12-08).

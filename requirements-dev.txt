@@ -1,0 +1,4 @@
+# Development and the S2-S4 experiments (the baseline scripts need only the standard library).
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8

@@ -1,0 +1,163 @@
+{
+ "every_moment_2_to_500": {
+  "correct_by_fault": {
+   "stuck-OFF": {
+    "B1": 1497,
+    "B2": 1497,
+    "B3": 1497,
+    "scenarios": 1497
+   },
+   "stuck-ON": {
+    "B1": 501,
+    "B2": 1097,
+    "B3": 201,
+    "scenarios": 1497
+   }
+  },
+  "scenarios": 2994,
+  "summary": {
+   "B1": {
+    "detected": 2994,
+    "ruleE": 1998,
+    "ruleE_off": 1497,
+    "ruleE_on": 501,
+    "ruleO": 996,
+    "ruleO_issued": 2994,
+    "zero_delay": 996
+   },
+   "B2": {
+    "detected": 2994,
+    "ruleE": 2594,
+    "ruleE_off": 1497,
+    "ruleE_on": 1097,
+    "ruleO": 1542,
+    "ruleO_issued": 1644,
+    "zero_delay": 549
+   },
+   "B3": {
+    "ambiguous": 1196,
+    "detected": 2994,
+    "ruleE": 1698,
+    "ruleE_correct_all": 1698,
+    "ruleE_issued": 1798,
+    "ruleE_on_correct": 201,
+    "ruleE_on_issued": 301,
+    "ruleO": 894,
+    "ruleO_issued": 894,
+    "zero_delay": 102
+   }
+  }
+ },
+ "healthy_runs": [
+  {
+   "B0": 0,
+   "B1": 0,
+   "B2": 0,
+   "scans": 3000
+  },
+  {
+   "B0": 0,
+   "B1": 0,
+   "B2": 0,
+   "scans": 50000
+  }
+ ],
+ "main_grid_120": {
+  "correct_by_fault": {
+   "stuck-OFF": {
+    "B1": 60,
+    "B2": 60,
+    "B3": 60,
+    "scenarios": 60
+   },
+   "stuck-ON": {
+    "B1": 22,
+    "B2": 44,
+    "B3": 10,
+    "scenarios": 60
+   }
+  },
+  "scenarios": 120,
+  "summary": {
+   "B1": {
+    "detected": 120,
+    "ruleE": 82,
+    "ruleE_off": 60,
+    "ruleE_on": 22,
+    "ruleO": 38,
+    "ruleO_issued": 120,
+    "zero_delay": 38
+   },
+   "B2": {
+    "detected": 120,
+    "ruleE": 104,
+    "ruleE_off": 60,
+    "ruleE_on": 44,
+    "ruleO": 57,
+    "ruleO_issued": 63,
+    "zero_delay": 21
+   },
+   "B3": {
+    "ambiguous": 46,
+    "detected": 120,
+    "ruleE": 70,
+    "ruleE_correct_all": 70,
+    "ruleE_issued": 74,
+    "ruleE_on_correct": 10,
+    "ruleE_on_issued": 14,
+    "ruleO": 32,
+    "ruleO_issued": 32,
+    "zero_delay": 6
+   }
+  }
+ },
+ "shifted_grid_120": {
+  "correct_by_fault": {
+   "stuck-OFF": {
+    "B1": 60,
+    "B2": 60,
+    "B3": 60,
+    "scenarios": 60
+   },
+   "stuck-ON": {
+    "B1": 20,
+    "B2": 44,
+    "B3": 8,
+    "scenarios": 60
+   }
+  },
+  "scenarios": 120,
+  "summary": {
+   "B1": {
+    "detected": 120,
+    "ruleE": 80,
+    "ruleE_off": 60,
+    "ruleE_on": 20,
+    "ruleO": 40,
+    "ruleO_issued": 120,
+    "zero_delay": 40
+   },
+   "B2": {
+    "detected": 120,
+    "ruleE": 104,
+    "ruleE_off": 60,
+    "ruleE_on": 44,
+    "ruleO": 62,
+    "ruleO_issued": 66,
+    "zero_delay": 22
+   },
+   "B3": {
+    "ambiguous": 48,
+    "detected": 120,
+    "ruleE": 68,
+    "ruleE_correct_all": 68,
+    "ruleE_issued": 72,
+    "ruleE_on_correct": 8,
+    "ruleE_on_issued": 12,
+    "ruleO": 36,
+    "ruleO_issued": 36,
+    "zero_delay": 4
+   }
+  }
+ }
+}
