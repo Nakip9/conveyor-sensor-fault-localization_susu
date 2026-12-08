@@ -255,3 +255,81 @@ Status: AGREED (2026-12-08).
 
 D-REPRO-3: `simulate(fault, sensor, inject, scans=None)` takes the run length as a parameter. The earlier practice of overwriting the module constant `methods.SCANS` from `false_alarm.py` is removed. Default behaviour (3000 scans) is unchanged; all stored outputs are reproduced (CSV files differ only in line endings; `results/b2_check_output.txt` carries a stale header, "revision 7", which is not changed).
 Status: AGREED (2026-12-08).
+
+
+---
+
+## 12. S1 pre-specification for the English article (drafted and agreed 2026-12-08)
+
+Rule: Group A entries are POST HOC (the idea and the prototype result were seen in the master plan before the entry was written); the paper must call them exploratory. Group B entries are pre-registered: written before any run of the experiment. Status of this section: AGREED on 2026-12-08, on the author's written instruction to make the whole project ready ("let's go ahead"), with the four edits listed in D-S1-2. The author may veto any entry by a new dated entry; nothing here is externally time-stamped yet (see D-S1-2, edit 3). Honest execution log: the ideal-model analyses of Group A (B0, all-phase sweep, two-period check, oracle) were written and run in the working copy BEFORE this section was committed; they are post hoc anyway. No noise code (Group B) existed and no noise run had been made when this section and protocol/seeds.json were committed.
+
+D-S1-1: Delegated parameter choices. On 2026-12-08 the author asked the assistant to decide the open parameters. Chosen values: (1) FA_max = 1 false alarm per 1000 products, about one per 84 minutes of continuous operation (one product = 501 scans = 5.01 s); (2) sweep range 2..501 with the two-period check (D-SWEEP-2, D-SWEEP-3); (3) speed experiment skipped for now; (4) physical justification of the noise ranges still has to be supplied by the author [AUTHOR ACTION]; (5) no extra comparator (B2 with local-alarm priority) unless the supervisor asks. The author may change any of these before S2 code is written, by a new dated entry.
+Status: DELEGATED.
+
+### Group A: post hoc (exploratory)
+
+D-B0-1: Baseline B0 (sensor-local watchdog) raises only the alarms of B2 that involve one sensor: ON_LONG_k, ON_SHORT_k, MISSING_R1, MISSING_R2, MISSING_R3. Definitions, nominal times and tolerance are exactly those of B2 (D-B2-1 to D-B2-5, tol = 0 in the ideal model). B0 is not claimed as a new method; it is B2 without its two-sensor alarms.
+Status: AGREED (2026-12-08). POST HOC (first seen in the master plan).
+
+D-B0-2: GAP12, GAP23 and GAP31 are excluded from B0, because each compares two sensors and therefore blames a sensor through an inference, not through that sensor's own signal.
+Status: AGREED (2026-12-08). POST HOC.
+
+D-B0-3: B0 uses the first alarm of each run only (as D-B1-3, D-B2-4). Suspect sensor by Rule E (the sensor owning the wrong ON duration or the missing edge). Rule O is not defined for MISSING alarms and is not reported for B0. Detection delay is measured from injection and from first visibility, as in D-LOG-3.
+Status: AGREED (2026-12-08). POST HOC.
+
+D-SWEEP-2: Primary grid of the all-phase sweep = every injection scan t_f = 2, 3, …, 501 (500 values; one full product period of 501 scans; 3 sensors × 2 fault levels = 3000 scenarios). t_f = 1 is excluded because edge detection needs a previous scan. The earlier grid 2…500 (1497 scenarios per fault level) and the 20-point grid stay as secondary comparisons. Reason for 501: the earlier grid left out one phase of the period.
+Status: AGREED (2026-12-08). POST HOC (the 2…500 sweep was already run; the extension to 501 was suggested by the plan).
+
+D-SWEEP-3: The claim "the system is periodic with period 501, so one period is enough" is NOT assumed. The algorithms have a start-up transient (the first R1 of a run is not checked, D-B2-4; the first alarm may fall in the second product). Therefore a check is registered: repeat the sweep for t_f = 2…1002 (two periods) and report, for each algorithm and fault level, whether the correct/incorrect outcome at t_f and t_f + 501 is the same. Any difference is reported and explained, not removed.
+Status: AGREED (2026-12-08). Pre-specified as a check; the result was unknown when it was written.
+
+D-ORACLE-1: The oracle diagnoser (S3) keeps all hypotheses (sensor k, level φ, start time t_f) plus "healthy" that are consistent with the observed signals up to the current scan; the healthy phase is known. It reports t_det (first scan where "healthy" is eliminated) and t_loc (first scan where all surviving faulty hypotheses name the same sensor). Delay is split into a physical part (fault not yet visible, t_vis − t_f) and an algorithmic part (t_alarm − t_vis). In the ideal model the prototype gave t_loc = t_vis in 120/120 scenarios, so this result is POST HOC and is reported as a benchmark, not as a finding. The oracle becomes informative only under timing deviations (see D-ORACLE-2).
+Status: AGREED (2026-12-08). POST HOC for the ideal model.
+
+### Group B: pre-registered (before any noise run)
+
+D-NOISE-1: Tolerance τ (scans) is added to B0 and B2; default τ = 0. Definitions: ON_LONG at start + ON_NOM + τ + 1; ON_SHORT if the ON duration is < ON_NOM − τ; a gap alarm (GAP12/23/31) if |elapsed − nominal| > τ; MISSING_R2/R3 at nominal + τ + 1; GAP31 and MISSING_R1 windows are widened by the known maximum extra gap G_max between products. B1 has no timers and is unchanged. **Acceptance test for the code change, fixed now:** with τ = 0 and no noise, results.json must be unchanged (all baseline numbers identical). If it is not, the change is rejected.
+Status: AGREED (2026-12-08). Pre-specified (no noise code existed when this was committed).
+
+D-NOISE-2: Noise model and levels (Python mirror only; CODESYS verification covers the ideal model). Primary experiment: τ ∈ {0, 1, 2, 3, 5, 8, 12, 20} × edge jitter σ_j ∈ {0, 0.5, 1, 2, 4} scans (40 cells). Secondary, one factor at a time with τ = 0 and τ = best primary value: speed variation σ_v ∈ {0, 1 %, 3 %}; sensor delay d_k ∈ {0, 1, 3} scans; random extra gap G ∈ {0, 10, 50} scans. Three combined settings: *weak* (σ_j 0.5, σ_v 0, d 0, G 0), *realistic* (σ_j 1, σ_v 1 %, d 1, G 10), *strong* (σ_j 2, σ_v 3 %, d 3, G 50). **Dropped:** the "scan time T" factor — by D-PLANT-2 it enters only through v·T and duplicates the speed experiment. One scan = 10 ms = 2 mm at 200 mm/s, so σ_j = 1 scan = 10 ms. The physical justification of these ranges (sensor datasheets, PLC input-filter times) must be supplied and cited by the author before the results are interpreted. **[AUTHOR ACTION] [VERIFY]**
+Status: AGREED (2026-12-08). Pre-specified (no noise code existed when this was committed).
+
+D-NOISE-3: Protocol. Healthy runs: ≥ 10 000 products per configuration; false alarms reported per 1000 products with a Wilson 95 % interval. Faulty runs: ≥ 500 per (sensor × level × configuration), t_f uniform over the product period; random seeds fixed in a file committed before the runs (base seed 20261208, one seed per configuration index). Paired comparisons between algorithms on identical runs: exact McNemar test. Delay: median with bootstrap 95 % interval (10 000 resamples). With 40 cells, only the headline claim of D-NOISE-4 is tested formally; the rest are reported as estimates with intervals, not filtered by p-values.
+Status: AGREED (2026-12-08). Pre-specified (no noise code existed when this was committed).
+
+D-NOISE-4: Decision rule for the story (set before any noise result exists). FA_max, the largest acceptable false-alarm rate, is set to 1 per 1000 products (value chosen by the assistant on delegation, see D-S1-1; the author may veto it before S2 code is written) (≈ one false alarm per 84 minutes of continuous operation, since one product = 501 scans = 5.01 s). "B0 dominates in a cell" means: its false-alarm rate ≤ FA_max, its stuck-ON isolation accuracy ≥ 99 %, and it is not worse than B1 or B2 on stuck-ON isolation (McNemar). Branch 1 (Part D tree): B0 dominates in the *realistic* setting for at least one τ. Branch 2 (trade-off): in the *realistic* setting no τ gives FA ≤ FA_max with isolation ≥ 99 %, or B2/B1 beat B0. Branch 3 (mixed): anything else. The branch is chosen by this rule, then discussed with the supervisor in S5; the rule is not changed after the results.
+Status: AGREED (2026-12-08). Pre-specified (no noise code existed when this was committed). FA_max is DELEGATED (D-S1-1).
+
+D-NOISE-5: Closes the open noise/plant decisions: D-PLANT-2 → resolved by dropping the T factor (D-NOISE-2). D-PLANT-7 (delayed fault) → replaced by the sensor-delay factor d_k, no change to the CODESYS plant. D-PLANT-5 and D-PLANT-6 (speed tests) → NOT in the primary study; skipped for now (delegated choice, D-S1-1); may be reopened later with a new entry if time permits.
+Status: AGREED (2026-12-08).
+
+D-SCOPE-1: Claims policy. (1) No claim of a new diagnostic algorithm. (2) No claim of "PLC-level" validation unless the algorithms run in CODESYS and the hold-out check of S6 is done; otherwise the paper is a *simulation study*. (3) Group A analyses are labelled exploratory in the text. (4) No priority claim ("for the first time") without the extended, documented literature search of S7.
+Status: AGREED (2026-12-08).
+
+
+
+### Added on 2026-12-08 before any noise code (implementation details and the four edits)
+
+D-S1-2: Four edits to the S1 proposal, accepted together with the agreement of this section. (1) The false-alarm criterion of D-NOISE-4 uses the UPPER end of the Wilson 95 % interval, not the point estimate (D-NOISE-7). (2) Thresholds are chosen on separate TUNING runs and confirmed on fresh TEST runs with different seeds (D-NOISE-7, protocol/seeds.json). (3) "Pre-registered" is NOT claimed in the paper unless the text of this section is deposited externally (for example on OSF) before the results are made public; until then the paper says "pre-specified in the project repository before the noise experiments were run" and gives the commit. The author must push the commit that contains this section, and should deposit this section on OSF [AUTHOR ACTION]. (4) The physical basis of the noise ranges (D-NOISE-2) is NOT yet supplied: until the author supplies and cites it, the paper must call the ranges illustrative and uncalibrated, and must not call any setting "realistic" without that qualification [AUTHOR ACTION] [VERIFY].
+Status: AGREED (2026-12-08).
+
+D-NOISE-6: Implementation details of the noise model, fixed before any noise run. Python mirror only (D-NOISE-2).
+(a) Plant. Product i has speed multiplier v_i = max(0.5, 1 + sigma_v * Z) (Z standard normal; v_i = 1 when sigma_v = 0). Its position after d scans is 2 * v_i * d mm. Sensor k is ON for the scans d with p_k <= 2 * v_i * d < p_k + 100 (p = 100, 500, 900 mm). The product is on the belt for d = 1 .. floor(1000 / (2 * v_i)), followed by one reset scan (all sensors OFF), then by an extra gap of g_i ~ uniform integer on 0..G scans (all sensors OFF), then the next product starts. With v = 1 and G = 0 this is exactly the mirror (period 501).
+(b) Edge jitter. Every rise and every fall of every sensor window is moved by an independent integer round(sigma_j * Z) scans. If the moved fall is not later than the moved rise, the window is set to one scan.
+(c) Sensor delay. Sensor k has a fixed delay delta_k, drawn once per run, uniform on the integers 0..d (d = level of the factor; independent for the three sensors; the same for its rises and falls).
+(d) Fault injection as in the ideal model: from scan t_f on the observed signal of the faulty sensor is constant (stuck-ON = TRUE, stuck-OFF = FALSE). Edges are taken from the observed signals; the edge memory starts FALSE.
+(e) Faulty run. The injection scan is t_f = 1002 + u with u uniform on 0..500 (third nominal product slot, so that the start-up transient D-SWEEP-3 is over). The run ends at the first alarm of the algorithm or at scan t_f + 1503, whichever comes first. The first alarm of the run is used (D-B1-3, D-B2-4, D-B0-3). An alarm before t_f counts as a first alarm of the run (it is a false alarm that also spoils isolation).
+(f) Healthy run: 10 000 products as in (a), no fault.
+(g) Algorithms with tolerance (D-NOISE-1). B1 is unchanged. B2 and B0 use tau and G_max (= G of the configuration, known to the algorithm): ON_LONG at start + 50 + tau + 1; ON_SHORT if the ON duration < 50 - tau; GAP12 and GAP23 if |elapsed - 200| > tau; MISSING_R2 and MISSING_R3 at 200 + tau + 1 after the previous rise; GAP31 if elapsed < 51 - tau or elapsed > 51 + tau + G_max; MISSING_R1 at 51 + tau + G_max + 1 after F3. Each algorithm is implemented twice (a scan-by-scan reference and a fast event-driven version) and the tests require identical alarms.
+(h) Metrics. False-alarm rate = number of healthy product slots in which at least one alarm is raised, divided by the number of products, reported per 1000 products with the Wilson 95 % interval. Isolation accuracy (per algorithm, per fault level) = fraction of ALL faulty runs of that level in which the first alarm of the run names the true sensor by Rule E (B3 is not part of the noise study); no alarm in the window counts as not correct. Detection rate = fraction with a first alarm at or after t_f. Delay = first alarm scan - t_f over runs with a first alarm at or after t_f; median with a bootstrap 95 % interval (D-NOISE-3).
+(i) Configurations and their order are in protocol/seeds.json. The tolerance grid is tau in {0, 1, 2, 3, 5, 8, 12, 20}; every configuration is evaluated for every tau on the SAME generated runs (paired). "Weak" is configuration 1, "realistic" is configuration 11, "strong" is configuration 12. The primary 40-cell experiment of D-NOISE-2 is configurations 0..4 (sigma_j in 0, 0.5, 1, 2, 4) x the tau grid.
+Status: AGREED (2026-12-08). Pre-specified.
+
+D-NOISE-7: Tuning, test and the exact decision rule (amends D-NOISE-4 and D-NOISE-3). Each configuration is generated twice with different seeds (protocol/seeds.json): TUNING runs (10 000 healthy products; 500 faulty runs per sensor and level) and TEST runs (10 000 healthy products; 1000 faulty runs per sensor and level). Criterion FA-OK for an algorithm at a given tau: the upper end of the Wilson 95 % interval of its false-alarm rate is <= FA_max = 1 per 1000 products. Choice of tau on the tuning runs only, in the realistic setting: tau_0 = the smallest tau for which B0 is FA-OK and has stuck-ON isolation accuracy >= 99 %; tau_2 = the smallest tau for which B2 is FA-OK (if none, the tau with the lowest false-alarm rate). B1 has no tau. B0 DOMINATES in the realistic setting if, on the TEST runs at tau_0: B0 is FA-OK, B0's stuck-ON isolation accuracy is >= 99 %, and B0 is not significantly worse than B1 and than B2 at tau_2 on stuck-ON isolation (exact McNemar test on the paired test runs; "significantly worse" = more discordant pairs against B0 and two-sided p < 0.05). Branch 1: B0 dominates. Branch 2: no tau_0 exists on the tuning runs, or B0 fails a condition on the test runs, or B1 or B2 is significantly better than B0. Branch 3: anything else. Everything else (all other cells) is reported as estimates with intervals and is not tested. The rule is not changed after the results.
+Status: AGREED (2026-12-08). Pre-specified.
+
+D-ORACLE-2: The oracle diagnoser is NOT run under timing noise in this version of the study. Reason: it needs a hypothesis space that includes the noise parameters, which is a separate piece of work. The oracle is reported only as an ideal-model benchmark (D-ORACLE-1). May be reopened by a new entry.
+Status: AGREED (2026-12-08).
+
+D-HOLD-1: Not written and not done: no hold-out check of the Python results in CODESYS (S6) is made in this version. By D-SCOPE-1 (2) the paper is therefore a simulation study and must not claim PLC-level validation of B0, of the tolerances or of any noise result.
+Status: AGREED (2026-12-08).

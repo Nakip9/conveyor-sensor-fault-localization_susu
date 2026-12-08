@@ -1,0 +1,25 @@
+{
+  "note": "Fixed before any noise run (decision D-NOISE-3, D-NOISE-7). Seed of configuration i = base + i. Sub-streams: numpy SeedSequence([seed, stream]) with stream 0 = healthy runs, stream 1..6 = faulty runs of cell (sensor-1)*2 + level (level 1 = stuck-ON, 2 = stuck-OFF).",
+  "tuning_base": 20261208,
+  "test_base": 30261208,
+  "configurations": {
+    "0": {"name": "zero", "sigma_j": 0, "sigma_v": 0, "d": 0, "G": 0},
+    "1": {"name": "jitter 0.5 (= weak)", "sigma_j": 0.5, "sigma_v": 0, "d": 0, "G": 0},
+    "2": {"name": "jitter 1", "sigma_j": 1, "sigma_v": 0, "d": 0, "G": 0},
+    "3": {"name": "jitter 2", "sigma_j": 2, "sigma_v": 0, "d": 0, "G": 0},
+    "4": {"name": "jitter 4", "sigma_j": 4, "sigma_v": 0, "d": 0, "G": 0},
+    "5": {"name": "speed 1 %", "sigma_j": 0, "sigma_v": 0.01, "d": 0, "G": 0},
+    "6": {"name": "speed 3 %", "sigma_j": 0, "sigma_v": 0.03, "d": 0, "G": 0},
+    "7": {"name": "delay 1", "sigma_j": 0, "sigma_v": 0, "d": 1, "G": 0},
+    "8": {"name": "delay 3", "sigma_j": 0, "sigma_v": 0, "d": 3, "G": 0},
+    "9": {"name": "gap 10", "sigma_j": 0, "sigma_v": 0, "d": 0, "G": 10},
+    "10": {"name": "gap 50", "sigma_j": 0, "sigma_v": 0, "d": 0, "G": 50},
+    "11": {"name": "realistic", "sigma_j": 1, "sigma_v": 0.01, "d": 1, "G": 10},
+    "12": {"name": "strong", "sigma_j": 2, "sigma_v": 0.03, "d": 3, "G": 50}
+  },
+  "tau_grid": [0, 1, 2, 3, 5, 8, 12, 20],
+  "tuning": {"healthy_products": 10000, "faulty_runs_per_cell": 500},
+  "test": {"healthy_products": 10000, "faulty_runs_per_cell": 1000},
+  "bootstrap_resamples": 10000,
+  "FA_max_per_1000_products": 1.0
+}
